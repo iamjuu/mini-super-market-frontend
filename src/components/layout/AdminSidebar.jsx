@@ -4,7 +4,6 @@ import {
   Store,
   Layers,
   Tag,
-  Users,
   Palette,
   Shield,
   Clock,
@@ -110,20 +109,6 @@ export const AdminSidebar = ({ currentRoute, onRouteChange }) => {
           >
             <Sparkles className="w-4 h-4 shrink-0 text-amber-300" />
             <span>Offer Banners</span>
-          </button>
-
-
-          {/* Customers */}
-          <button
-            onClick={() => onRouteChange('customers')}
-            className={`w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium transition-all ${
-              isActive('customers')
-                ? 'bg-white text-[#18308c] font-bold shadow-lg shadow-black/10'
-                : 'text-white/80 hover:text-white hover:bg-white/10'
-            }`}
-          >
-            <Users className="w-4 h-4 shrink-0" />
-            <span>Customers</span>
           </button>
 
 

@@ -35,42 +35,6 @@ import { Pagination } from '../../../components/common/Pagination';
 import { cn } from '../../../lib/utils';
 import { compressImage } from '../../../utils/imageCompressor';
 
-// Preset high quality product photography
-const PRESET_PRODUCT_IMAGES = [
-  {
-    name: 'Spices / Powder',
-    url: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Poultry / Meat',
-    url: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Fresh Fish',
-    url: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Beverage / Juice',
-    url: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Dairy / Milk',
-    url: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Rice & Grains',
-    url: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Fresh Veggies',
-    url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Bakery / Bread',
-    url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&auto=format&fit=crop&q=80',
-  },
-];
-
 export const AdminProductsList = ({ onNavigate }) => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -403,7 +367,7 @@ export const AdminProductsList = ({ onNavigate }) => {
       : (formData.image ? [formData.image.trim()] : []);
 
     if (validImages.length < 1) {
-      setFormError('Please add at least 1 product image. Maximum 3 images allowed.');
+      setFormError('Please add a product image.');
       return;
     }
 
@@ -419,8 +383,8 @@ export const AdminProductsList = ({ onNavigate }) => {
         brandId: formData.brandId || null,
         description: formData.description.trim(),
         image: validImages[0], // Primary cover image
-        gallery: validImages.slice(0, 3), // Exact 2 to 3 gallery photos
-        images: validImages.slice(0, 3),
+        gallery: validImages.slice(0, 1),
+        images: validImages.slice(0, 1),
         price: formData.price !== '' ? Number(formData.price) : 0,
         mrp: formData.mrp !== '' ? Number(formData.mrp) : 0,
         isBestOffer: Boolean(formData.isBestOffer),
@@ -735,19 +699,16 @@ export const AdminProductsList = ({ onNavigate }) => {
                 />
               </div>
 
-              {/* Product Images (Min 2 Required, Max 3) */}
+              {/* Product Image (1 Required) */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-gray-700">
-                    Product Photography <span className="text-rose-500">* (Min 1, Max 3 Images)</span>
+                    Product Photography <span className="text-rose-500">*</span>
                   </label>
-                  <span className="text-[11px] font-semibold text-purple-600 bg-purple-50 px-2.5 py-0.5 rounded-md border border-purple-100">
-                    {(formData.images || []).filter(img => (img || '').trim()).length} of 3 uploaded (Min 1 Required)
-                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {[0, 1, 2].map((idx) => {
+                  {[0].map((idx) => {
                     const isRequired = idx < 1; // Only Slot 1 is required
                     const imgUrl = (formData.images && formData.images[idx]) || '';
 
@@ -901,35 +862,6 @@ export const AdminProductsList = ({ onNavigate }) => {
                   })}
                 </div>
 
-                {/* Quick Presets for Current Category */}
-                <div className="p-3 bg-gray-50 rounded-2xl border border-gray-200">
-                  <span className="text-[11px] font-bold text-gray-600 mb-2 block flex items-center justify-between">
-                    <span>Quick Fill Presets:</span>
-                    <span className="text-[10px] text-gray-400 font-normal">Click preset to populate empty slots</span>
-                  </span>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {PRESET_PRODUCT_IMAGES.map((img, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => {
-                          const next = [...(formData.images || ['', '', ''])];
-                          const emptyIdx = next.findIndex(u => !(u || '').trim());
-                          if (emptyIdx !== -1) {
-                            next[emptyIdx] = img.url;
-                          } else {
-                            next[0] = img.url;
-                          }
-                          setFormData({ ...formData, images: next, image: next[0] || '' });
-                        }}
-                        className="flex items-center space-x-2 p-1.5 rounded-xl border border-gray-200 bg-white hover:border-[#6030ea]/40 hover:bg-[#6030ea]/5 text-left transition-all"
-                      >
-                        <img src={img.url} alt={img.name} className="w-7 h-7 rounded-lg object-cover shrink-0" />
-                        <span className="text-[11px] font-medium text-gray-800 truncate">{img.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               {/* In-Store Price & MRP */}
@@ -1190,13 +1122,6 @@ export const AdminProductsList = ({ onNavigate }) => {
           <p className="text-xs text-gray-500 max-w-sm mx-auto">
             Get started by adding your first product to the catalog.
           </p>
-          <button
-            onClick={handleOpenAdd}
-            className="px-5 py-2.5 bg-[#6030ea] text-white text-xs font-bold rounded-xl shadow-md hover:bg-[#4b22c2] transition-all inline-flex items-center space-x-2"
-          >
-            <Plus className="w-4 h-4" />
-            <span>+ Add Product</span>
-          </button>
         </div>
       ) : viewMode === 'table' ? (
         <div className="bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden">
