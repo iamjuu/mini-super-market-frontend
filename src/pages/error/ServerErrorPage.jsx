@@ -87,7 +87,7 @@ export const ServerErrorPage = ({
           </div>
           <div>
             <span className="block text-xl font-extrabold tracking-tight text-[#0e1d4a]">
-              Al Salhiya <span className="text-[#ff7824]">Supermarket</span>
+              Al Salhiya <span className="text-[#ff7824]">Center For Catering</span>
             </span>
             <span className="block text-xs font-semibold text-[#5e6b8c] tracking-wider uppercase">
               System Service • 500 Incident
@@ -261,7 +261,7 @@ export const ServerErrorPage = ({
 
       {/* Footer */}
       <footer className="w-full max-w-7xl mx-auto px-6 py-6 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-        <p>© 2026 Al Salhiya Supermarket. System Reliability & Monitoring.</p>
+        <p>© 2026 Al Salhiya Center For Catering. System Reliability & Monitoring.</p>
         <p className="font-mono text-[11px]">HTTP 500 • Internal Error Interceptor</p>
       </footer>
     </div>

@@ -36,10 +36,10 @@ export const AdminSidebar = ({ currentRoute, onRouteChange }) => {
         {/* Brand Header */}
         <div className="py-3 px-2 flex flex-col items-center justify-center text-center border-b border-white/10 mb-3">
           <div className="w-14 h-14 rounded-2xl bg-white p-1 flex items-center justify-center mb-2 shadow-lg border border-white/30 overflow-hidden">
-            <img src="/al-salhiya-logo.jpg" alt="Al Salhiya" className="w-full h-full object-contain" />
+            <img src="/al-salhiya-logo.jpg" alt="Al Salhiya Center For Catering" className="w-full h-full object-contain" />
           </div>
           <h1 className="font-extrabold text-xs tracking-wider text-white uppercase">
-            {appearance?.platformName || 'Al Salhiya'}
+            {appearance?.platformName || 'Al Salhiya Center For Catering'}
           </h1>
           <span className="text-[10px] text-amber-300 font-bold tracking-wider">الصالحية • Admin Console</span>
         </div>

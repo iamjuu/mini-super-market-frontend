@@ -237,12 +237,12 @@ export const Login = ({ onBackToHome }) => {
               className="flex items-center space-x-3 cursor-pointer group"
             >
               <div className="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
-                <img src="/al-salhiya-logo.jpg" alt="Al Salhiya" className="w-full h-full object-contain" />
+                <img src="/al-salhiya-logo.jpg" alt="Al Salhiya Center For Catering" className="w-full h-full object-contain" />
               </div>
               <div className="leading-tight">
                 <div className="flex items-center space-x-1.5">
                   <span className="text-2xl font-black text-white tracking-tight">
-                    Al Salhiya
+                    Al Salhiya Center For Catering
                   </span>
                   <span className="text-sm font-black text-[#ff7824]">الصالحية</span>
                 </div>
@@ -267,11 +267,11 @@ export const Login = ({ onBackToHome }) => {
             </div>
 
             <h2 className="text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-              Al Salhiya Pure &amp; Premium Products.
+              Al Salhiya Center For Catering Pure &amp; Premium Products.
             </h2>
 
             <p className="text-sm text-slate-300 leading-relaxed">
-              Explore authentic Al Salhiya collections: fresh produce, tender chicken, wild seafood, prime cuts, and fine pantry essentials verified for excellence.
+              Explore authentic Al Salhiya Center For Catering collections: fresh produce, tender chicken, wild seafood, prime cuts, and fine pantry essentials verified for excellence.
             </p>
 
             {/* 5 Categories Pills */}
@@ -558,7 +558,7 @@ export const Login = ({ onBackToHome }) => {
           </div>
 
           <div className="text-center text-xs text-slate-400 max-w-md mx-auto pt-6">
-            <p>© 2026 Al Salhiya. All rights reserved.</p>
+            <p>© 2026 Al Salhiya Center For Catering. All rights reserved.</p>
           </div>
         </div>
       </div>

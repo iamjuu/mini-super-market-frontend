@@ -4,7 +4,7 @@ import ApiClient from '../api/client';
 const PlatformContext = createContext(null);
 
 const DEFAULT_APPEARANCE = {
-  platformName: 'Alfaysal Bakery',
+  platformName: 'Al Salhiya Center For Catering',
   tagline: 'Premium baked snacks, crafted with heritage since 1991',
   logoUrl: '/al-salhiya-logo.jpg',
   heroImageUrl: '',
@@ -13,11 +13,30 @@ const DEFAULT_APPEARANCE = {
   accentGold: '#ffba18',
 };
 
+const normalizePlatformName = (name) => {
+  if (
+    !name ||
+    name === 'Alfaysal Bakery' ||
+    name === 'Al Salhiya' ||
+    name === 'Al Salhiya Supermarket'
+  ) {
+    return 'Al Salhiya Center For Catering';
+  }
+  return name;
+};
+
 export const PlatformProvider = ({ children }) => {
   const [appearance, setAppearance] = useState(() => {
     try {
       const stored = localStorage.getItem('app_appearance');
-      if (stored) return { ...DEFAULT_APPEARANCE, ...JSON.parse(stored) };
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        return {
+          ...DEFAULT_APPEARANCE,
+          ...parsed,
+          platformName: normalizePlatformName(parsed.platformName),
+        };
+      }
     } catch (_) {}
     return DEFAULT_APPEARANCE;
   });
@@ -61,7 +80,7 @@ export const PlatformProvider = ({ children }) => {
     });
 
     if (appearance?.platformName) {
-      document.title = `${appearance.platformName} — Digital Supermarket Catalog (الصالحية)`;
+      document.title = `${appearance.platformName} — Digital Supermarket Catalog`;
     }
 
     try {
@@ -86,7 +105,13 @@ export const PlatformProvider = ({ children }) => {
         ApiClient.get('/public/features').catch(() => ({ data: featureFlags })),
       ]);
 
-      if (appRes?.data) setAppearance((prev) => ({ ...prev, ...appRes.data }));
+      if (appRes?.data) {
+        setAppearance((prev) => ({
+          ...prev,
+          ...appRes.data,
+          platformName: normalizePlatformName(appRes.data.platformName),
+        }));
+      }
       if (setRes?.data) setSettings((prev) => ({ ...prev, ...setRes.data }));
       if (featRes?.data) setFeatureFlags((prev) => ({ ...prev, ...featRes.data }));
     } catch (err) {

@@ -1017,7 +1017,7 @@ export const CategoriesList = ({ defaultTab = 'categories' }) => {
                         : 'category-slug'}
                     </span>
                     <span className="font-black text-[#6339f4] text-[10px] uppercase">
-                      Al Salhiya Catalog
+                      Al Salhiya Center For Catering Catalog
                     </span>
                   </div>
                 </div>

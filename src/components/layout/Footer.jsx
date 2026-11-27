@@ -19,7 +19,7 @@ const WhatsAppIcon = ({ className }) => (
 
 export const Footer = ({ onNavigate }) => {
   const { appearance } = usePlatform();
-  const brandName = appearance?.platformName || 'Alfaysal Bakery';
+  const brandName = appearance?.platformName || 'Al Salhiya Center For Catering';
   const brandLogo = appearance?.logoUrl || '/al-salhiya-logo.jpg';
   const brandTagline =
     appearance?.tagline ||

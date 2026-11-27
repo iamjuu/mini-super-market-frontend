@@ -54,7 +54,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
             categoryLabel: dbItem.categoryId?.name || dbItem.categoryName || 'General',
             subcategoryName: dbItem.subcategoryId?.name || dbItem.subcategoryName || '',
             brandName: dbItem.brandId?.name || dbItem.brandName || '',
-            shopName: dbItem.shopName || dbItem.shopId?.name || 'Al Salhiya Supermarket',
+            shopName: dbItem.shopName || dbItem.shopId?.name || 'Al Salhiya Center For Catering',
             price: Number(dbItem.price) || 0,
             originalPrice: Number(dbItem.mrp) || Number(dbItem.price) * 1.25,
             discount: dbItem.mrp && dbItem.mrp > dbItem.price 
@@ -65,7 +65,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
             origin: dbItem.origin || 'Farm Fresh Daily Harvest',
             image: dbItem.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80',
             gallery: dbItem.images?.length ? dbItem.images : [],
-            description: dbItem.description || 'Fresh, high-grade produce carefully inspected and stocked daily at Al Salhiya Supermarket.',
+            description: dbItem.description || 'Fresh, high-grade produce carefully inspected and stocked daily at Al Salhiya Center For Catering.',
           };
 
           setProduct(formatted);

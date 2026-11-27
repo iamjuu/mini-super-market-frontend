@@ -66,7 +66,7 @@ export const DesktopStorefront = ({ onNavigate }) => {
   const [selectedLang, setSelectedLang] = useState(getAppLanguage);
 
   const heroImage = appearance?.heroImageUrl || '';
-  const brandName = appearance?.platformName || 'Alfaysal Bakery';
+  const brandName = appearance?.platformName || 'Al Salhiya Center For Catering';
   const brandLogo = appearance?.logoUrl || '/al-salhiya-logo.jpg';
 
   useEffect(() => {
@@ -849,7 +849,7 @@ export const DesktopStorefront = ({ onNavigate }) => {
                 </h3>
 
                 <p className="text-xs text-stone-500 leading-relaxed font-normal">
-                  {quickViewProduct.description || 'Verified product in stock at Al Salhiya Supermarket.'}
+                  {quickViewProduct.description || 'Verified product in stock at Al Salhiya Center For Catering.'}
                 </p>
 
                 <div className="pt-2 flex items-baseline space-x-2">

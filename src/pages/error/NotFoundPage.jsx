@@ -62,7 +62,7 @@ export const NotFoundPage = ({ onNavigate, attemptedPath = '' }) => {
           </div>
           <div>
             <span className="block text-xl font-extrabold tracking-tight text-[#0e1d4a]">
-              Al Salhiya <span className="text-[#ff7824]">Supermarket</span>
+              Al Salhiya <span className="text-[#ff7824]">Center For Catering</span>
             </span>
             <span className="block text-xs font-semibold text-[#5e6b8c] tracking-wider uppercase">
               الصالحية ماركت • Fresh Daily
@@ -213,7 +213,7 @@ export const NotFoundPage = ({ onNavigate, attemptedPath = '' }) => {
 
       {/* Footer */}
       <footer className="w-full max-w-7xl mx-auto px-6 py-6 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-        <p>© 2026 Al Salhiya Supermarket. All rights reserved.</p>
+        <p>© 2026 Al Salhiya Center For Catering. All rights reserved.</p>
         <div className="flex items-center space-x-4">
           <button
             onClick={() => (onNavigate ? onNavigate('contact') : null)}

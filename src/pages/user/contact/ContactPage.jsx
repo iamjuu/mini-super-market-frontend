@@ -15,7 +15,7 @@ const WhatsAppIcon = ({ className }) => (
 export const ContactPage = ({ onNavigate }) => {
   const { appearance } = usePlatform();
   const { showToast } = useCart();
-  const brandName = appearance?.platformName || 'Alfaysal Bakery';
+  const brandName = appearance?.platformName || 'Al Salhiya Center For Catering';
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [openFaq, setOpenFaq] = useState(null);
 

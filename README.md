@@ -1,6 +1,6 @@
 # mini-super-market-frontend
 
-Modern, responsive frontend application for the Al Salhiya Mini Supermarket platform.
+Modern, responsive frontend application for the Al Salhiya Center For Catering platform.
 
 ## Features
 - **Storefront**: High-resolution catalog, quick category navigation, subcategory filters, and live offer carousel.

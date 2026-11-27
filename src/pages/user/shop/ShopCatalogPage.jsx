@@ -231,7 +231,7 @@ export const ShopCatalogPage = ({ onNavigate }) => {
               <span className="text-slate-700">Digital Product Catalog</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-[#1F2229]">
-              Al Salhiya Product Catalog
+              Al Salhiya Center For Catering Product Catalog
             </h1>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
               Browse our wholesale product catalog for supermarket partners
@@ -434,7 +434,7 @@ export const ShopCatalogPage = ({ onNavigate }) => {
             {/* Top Sort & Count Bar */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="text-xs text-slate-500 font-bold">
-                Showing <span className="text-[#1F2229] font-black">{sorted.length}</span> items in Al Salhiya catalog
+                Showing <span className="text-[#1F2229] font-black">{sorted.length}</span> items in Al Salhiya Center For Catering catalog
                 {loading && <span className="ml-2 text-slate-400 font-normal">(Syncing with database...)</span>}
               </span>
 

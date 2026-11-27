@@ -281,7 +281,7 @@ export const AppearanceSettings = () => {
                   >
                     <span className="w-3 h-3 rounded-full bg-[#18308c] inline-block" />
                     <span className="w-3 h-3 rounded-full bg-[#ff7824] inline-block" />
-                    <span>Al Salhiya Classic (Navy &amp; Orange)</span>
+                    <span>Al Salhiya Center For Catering Classic (Navy &amp; Orange)</span>
                   </button>
 
                   <button

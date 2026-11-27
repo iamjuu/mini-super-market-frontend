@@ -51,12 +51,12 @@ export const AdminDashboard = ({ onNavigate }) => {
       <div className="theme-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5">
           <div className="w-14 h-14 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md border border-slate-200 overflow-hidden shrink-0">
-            <img src="/al-salhiya-logo.jpg" alt="Al Salhiya" className="w-full h-full object-contain" />
+            <img src="/al-salhiya-logo.jpg" alt="Al Salhiya Center For Catering" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
               <h2 className="text-base font-black text-[#0E1D4A] tracking-tight">
-                Al Salhiya • Operations Control Center
+                Al Salhiya Center For Catering • Operations Control Center
               </h2>
               <span className="text-xs font-black text-[#FF7824]">الصالحية</span>
             </div>
@@ -264,7 +264,7 @@ export const AdminDashboard = ({ onNavigate }) => {
       <div className="theme-card p-6 bg-gradient-to-r from-[#18308c] to-[#2546b8] text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider mb-2 inline-block">
-            Al Salhiya Supermarket System
+            Al Salhiya Center For Catering System
           </span>
           <h3 className="text-xl font-black">Digital Supermarket In-Store Catalog</h3>
           <p className="text-white/80 text-xs mt-1 max-w-xl">

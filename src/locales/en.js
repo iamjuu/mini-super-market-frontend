@@ -3,7 +3,7 @@ export default {
   selectLanguage: 'Select Language',
   selectLang: 'Language / اللغة / भाषा',
   language: 'Language',
-  topBanner: 'Digital Catalog: Al Salhiya Supermarket In-Store Directory & Products',
+  topBanner: 'Digital Catalog: Al Salhiya Center For Catering In-Store Directory & Products',
   adminReturn: '⚡ Return to Admin Console',
   home: 'Home',
   productCatalog: 'Product Catalog',
@@ -90,5 +90,5 @@ export default {
   ourStory: 'Our Story',
   media: 'Media',
   getInTouch: 'Get in touch',
-  copyright: '© 2026 Al Salhiya Supermarket • All rights reserved. Physical Store Catalog System.',
+  copyright: '© 2026 Al Salhiya Center For Catering • All rights reserved. Physical Store Catalog System.',
 };

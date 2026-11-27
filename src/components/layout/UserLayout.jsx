@@ -302,12 +302,12 @@ export const UserLayout = ({ currentRoute = 'home', onRouteChange, onRefresh, ch
                 className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group shrink-0 min-w-0"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-200/80 p-0.5 shadow-sm group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center shrink-0">
-                  <img src="/al-salhiya-logo.jpg" alt="Al Salhiya Logo" className="w-full h-full object-contain" />
+                  <img src="/al-salhiya-logo.jpg" alt="Al Salhiya Center For Catering Logo" className="w-full h-full object-contain" />
                 </div>
                 <div className="leading-tight text-left min-w-0">
                   <div className="flex items-center space-x-1 sm:space-x-1.5">
                     <span className="text-lg sm:text-xl font-black text-[#18308c] tracking-tight truncate">
-                      Al Salhiya
+                      Al Salhiya Center For Catering
                     </span>
                     <span className="text-xs sm:text-sm font-black text-[#ff7824] shrink-0">الصالحية</span>
                   </div>

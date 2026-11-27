@@ -152,7 +152,7 @@ export const MobileStorefront = ({ onNavigate }) => {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const heroImage = appearance?.heroImageUrl || '';
-  const brandName = appearance?.platformName || 'Alfaysal Bakery';
+  const brandName = appearance?.platformName || 'Al Salhiya Center For Catering';
   const brandLogo = appearance?.logoUrl || '/al-salhiya-logo.jpg';
 
   // Language switcher state (English, Arabic, Hindi)

@@ -12,7 +12,7 @@ import { usePlatform } from '../../../context/PlatformContext';
 
 export const AboutPage = ({ onNavigate }) => {
   const { appearance } = usePlatform();
-  const brandName = appearance?.platformName || 'Alfaysal Bakery';
+  const brandName = appearance?.platformName || 'Al Salhiya Center For Catering';
   const brandTagline =
     appearance?.tagline ||
     'Premium baked snacks, crafted with heritage since 1991';
