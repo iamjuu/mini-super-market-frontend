@@ -256,6 +256,19 @@ footer.storefront-footer {
   animation: marquee-right 35s linear infinite;
 }
 
+@keyframes partner-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-partner-marquee {
+  animation: partner-marquee 32s linear infinite;
+}
+
 @keyframes trust-chip-in {
   from {
     opacity: 0;
@@ -304,6 +317,7 @@ footer.storefront-footer {
   .animate-hero-ken-burns,
   .animate-range-card,
   .animate-marquee-right,
+  .animate-partner-marquee,
   .animate-trust-chip,
   .animate-trust-icon-pulse {
     animation: none !important;

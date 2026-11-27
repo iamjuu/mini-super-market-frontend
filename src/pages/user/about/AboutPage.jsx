@@ -128,10 +128,10 @@ export const AboutPage = ({ onNavigate }) => {
               return (
                 <div
                   key={card.title}
-                  className="bg-white rounded-2xl border border-orange-100/80 p-5 text-left space-y-3 shadow-xs"
+                  className="group rounded-2xl border border-orange-100/80 bg-white p-5 text-left space-y-3 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#FF7622]/40 hover:shadow-lg motion-reduce:transition-none"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF7622] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  <div className="flex w-10 h-10 items-center justify-center rounded-xl bg-orange-50 text-[#FF7622] transition-colors duration-300 group-hover:bg-[#FF7622] group-hover:text-white motion-reduce:transition-none">
+                    <Icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" />
                   </div>
                   <h4 className="text-sm font-black text-[#1F2229]">{card.title}</h4>
                   <p className="text-xs text-slate-500 font-medium leading-relaxed">{card.desc}</p>
@@ -174,7 +174,11 @@ export const AboutPage = ({ onNavigate }) => {
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+        <div className="relative overflow-hidden group/testimonials">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white to-transparent" />
+
+          <div className="flex w-max animate-partner-marquee hover:[animation-play-state:paused] group-hover/testimonials:[animation-play-state:running]">
           {[
             {
               name: 'Category Manager',
@@ -193,9 +197,27 @@ export const AboutPage = ({ onNavigate }) => {
               role: 'Multi-branch Retailer',
               quote: 'A dependable manufacturing partner — products arrive retail-ready for supermarket display.',
               rating: 5
+            },
+            {
+              name: 'Head of Purchasing',
+              role: 'Hospitality & Catering Group',
+              quote: 'Consistent portions, dependable availability, and excellent support for our high-volume catering operations.',
+              rating: 5
+            },
+            {
+              name: 'Food Service Director',
+              role: 'Corporate Dining Provider',
+              quote: 'Their catalog makes bulk ordering straightforward, while the product quality remains consistent across every delivery.',
+              rating: 5
+            },
+            {
+              name: 'Distribution Manager',
+              role: 'Regional Grocery Distributor',
+              quote: 'Reliable lead times and retail-ready packaging help us serve supermarket and convenience-store partners efficiently.',
+              rating: 5
             }
-          ].map((rev, idx) => (
-            <div key={idx} className="p-6 rounded-2xl bg-white border border-stone-200/80 shadow-xs space-y-4">
+          ].flatMap((rev) => [rev, rev]).map((rev, idx) => (
+            <article key={`${rev.name}-${idx}`} className="w-[280px] sm:w-[360px] lg:w-[420px] mx-3 p-6 rounded-2xl bg-white border border-stone-200/80 shadow-xs space-y-4 text-left shrink-0">
               <div className="flex items-center space-x-1">
                 {[...Array(rev.rating)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
@@ -208,8 +230,9 @@ export const AboutPage = ({ onNavigate }) => {
                 <h4 className="font-extrabold text-xs text-stone-800">{rev.name}</h4>
                 <span className="text-[11px] text-slate-400 font-semibold">{rev.role}</span>
               </div>
-            </div>
+            </article>
           ))}
+          </div>
         </div>
       </section>
 
