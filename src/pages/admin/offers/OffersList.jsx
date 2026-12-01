@@ -526,15 +526,7 @@ export const OffersList = () => {
                   </p>
 
                   <div className="mt-2.5 flex items-center space-x-2">
-                    <span className="text-base font-black text-white">
-                      ₹{formData.offerPrice || '99'}
-                    </span>
-                    {formData.actualPrice && Number(formData.actualPrice) > Number(formData.offerPrice) && (
-                      <span className="text-xs text-white/70 line-through">
-                        ₹{formData.actualPrice}
-                      </span>
-                    )}
-                    <span className="ml-2 px-2.5 py-1 rounded-full bg-white text-[#FF7824] text-[10px] font-black shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full bg-white text-[#FF7824] text-[10px] font-black shadow-xs">
                       View Deal
                     </span>
                   </div>

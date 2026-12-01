@@ -283,7 +283,6 @@ export const UserLayout = ({ currentRoute = 'home', onRouteChange, onRefresh, ch
                           </span>
                           <span className="text-xs font-bold text-[#181C2E] truncate">{item.name}</span>
                         </div>
-                        <span className="text-xs font-black text-[#FF7622] shrink-0">{item.price}</span>
                       </div>
                     ))
                   ) : (
@@ -299,17 +298,17 @@ export const UserLayout = ({ currentRoute = 'home', onRouteChange, onRefresh, ch
               {/* Brand Logo & Name */}
               <div 
                 onClick={() => onRouteChange?.('home')} 
-                className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group shrink-0 min-w-0"
+                className="flex items-center space-x-2 sm:space-x-3 cursor-pointer group flex-1 md:flex-none min-w-0"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-200/80 p-0.5 shadow-sm group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 p-0.5 shadow-sm group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center shrink-0">
                   <img src="/al-salhiya-logo.jpg" alt="Al Salhiya Center For Catering Logo" className="w-full h-full object-contain" />
                 </div>
                 <div className="leading-tight text-left min-w-0">
-                  <div className="flex items-center space-x-1 sm:space-x-1.5">
-                    <span className="text-lg sm:text-xl font-black text-[#18308c] tracking-tight truncate">
+                  <div className="flex items-center space-x-1 sm:space-x-1.5 min-w-0">
+                    <span className="text-sm min-[380px]:text-base sm:text-xl font-black text-[#18308c] tracking-tight truncate min-w-0">
                       Al Salhiya Center For Catering
                     </span>
-                    <span className="text-xs sm:text-sm font-black text-[#ff7824] shrink-0">الصالحية</span>
+                    <span className="hidden min-[380px]:inline text-xs sm:text-sm font-black text-[#ff7824] shrink-0">الصالحية</span>
                   </div>
                   <span className="text-[9px] sm:text-[10px] text-amber-600 font-bold tracking-widest block uppercase truncate">SUPERMARKET CATALOG</span>
                 </div>
@@ -363,7 +362,7 @@ export const UserLayout = ({ currentRoute = 'home', onRouteChange, onRefresh, ch
               </nav>
 
               {/* Right Action Buttons */}
-              <div className="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
+              <div className="flex items-center space-x-0.5 min-[380px]:space-x-1.5 sm:space-x-3 shrink-0">
                 <button 
                   onClick={() => onRouteChange?.('shop')}
                   className={`px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center space-x-1.5 sm:space-x-2 border shadow-xs active:scale-95 ${

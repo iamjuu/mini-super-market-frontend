@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { cn } from '@/lib/utils';
+import { Shimmer, ProductCardShimmer } from '@/components/common/Shimmer';
 import ApiClient from '@/api/client';
 
 // Fallback product images matching Home
@@ -353,8 +354,8 @@ export const ShopCatalogPage = ({ onNavigate }) => {
               >
                 <div className="flex items-center space-x-2">
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF7622]" />
-                  <span>More Filters (Brand &amp; Price)</span>
-                  {(selectedBrand !== 'ALL' || maxPrice < 1000) && (
+                  <span>More Filters (Price)</span>
+                  {maxPrice < 1000 && (
                     <span className="w-2 h-2 rounded-full bg-[#FF7622]" />
                   )}
                 </div>
@@ -362,49 +363,8 @@ export const ShopCatalogPage = ({ onNavigate }) => {
               </button>
             </div>
 
-            {/* Brands & Price Filter Container (Collapsible on mobile, always open on desktop) */}
+            {/* Price Filter Container (Collapsible on mobile, always open on desktop) */}
             <div className={`${showMobileFilters ? 'space-y-4' : 'hidden'} lg:block lg:space-y-6`}>
-              {/* Brands Filter */}
-              {dbBrands.length > 0 && (
-                <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
-                  <div className="flex items-center justify-between font-black text-sm text-[#1F2229]">
-                    <span>Brands</span>
-                    {selectedBrand !== 'ALL' && (
-                      <button
-                        onClick={() => setSelectedBrand('ALL')}
-                        className="text-[10px] text-[#FF7622] hover:underline"
-                      >
-                        All
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="space-y-1 text-xs font-bold max-h-40 overflow-y-auto">
-                    <button
-                      onClick={() => setSelectedBrand('ALL')}
-                      className={`w-full flex items-center px-3 py-1.5 rounded-xl text-left transition-all ${
-                        selectedBrand === 'ALL' ? 'bg-slate-800 text-white' : 'text-slate-600 hover:bg-slate-50'
-                      }`}
-                    >
-                      <span>All Brands</span>
-                    </button>
-                    {dbBrands.map((b) => (
-                      <button
-                        key={b._id}
-                        onClick={() => setSelectedBrand(b.name)}
-                        className={`w-full flex items-center px-3 py-1.5 rounded-xl text-left transition-all ${
-                          selectedBrand.toLowerCase() === b.name.toLowerCase()
-                            ? 'bg-slate-800 text-white'
-                            : 'text-slate-600 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span>{b.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {/* Price Filter Slider (INR ₹) */}
               <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between font-black text-sm text-[#1F2229]">
@@ -433,17 +393,20 @@ export const ShopCatalogPage = ({ onNavigate }) => {
             
             {/* Top Sort & Count Bar */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs text-slate-500 font-bold">
-                Showing <span className="text-[#1F2229] font-black">{sorted.length}</span> items in Al Salhiya Center For Catering catalog
-                {loading && <span className="ml-2 text-slate-400 font-normal">(Syncing with database...)</span>}
-              </span>
+              {loading ? (
+                <Shimmer className="h-3.5 w-56 max-w-full rounded" />
+              ) : (
+                <span className="text-xs text-slate-500 font-bold">
+                  Showing <span className="text-[#1F2229] font-black">{sorted.length}</span> items in Al Salhiya Center For Catering catalog
+                </span>
+              )}
 
-              <div className="flex items-center justify-between space-x-2 text-xs font-bold text-slate-600">
-           <div className='flex items-center space-x-2'>
-                <ArrowUpDown className="w-3.5 h-3.5 text-[#FF7622]" />
-                <span className="shrink-0">Sort by:</span>
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-600 min-w-0">
+                <div className="flex items-center space-x-2 shrink-0">
+                  <ArrowUpDown className="w-3.5 h-3.5 text-[#FF7622]" />
+                  <span className="shrink-0">Sort by:</span>
                 </div>
-                <div className="w-44">
+                <div className="flex-1 min-w-0 max-w-[11rem] sm:w-44 sm:flex-none">
                   <Select value={sortBy} onValueChange={(val) => setSortBy(val)}>
                     <SelectTrigger className="h-9">
                       <SelectValue placeholder="Sort by" />
@@ -460,15 +423,9 @@ export const ShopCatalogPage = ({ onNavigate }) => {
 
             {/* Product Cards Grid */}
             {loading ? (
-              <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5" aria-busy="true">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <div key={n} className="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-2xs animate-pulse flex flex-col justify-between h-72">
-                    <div className="rounded-xl bg-slate-100 h-40 sm:h-52 w-full" />
-                    <div className="space-y-2 py-2">
-                      <div className="h-4 bg-slate-100 rounded-md w-3/4" />
-                      <div className="h-3 bg-slate-100 rounded-md w-1/2" />
-                    </div>
-                  </div>
+                  <ProductCardShimmer key={n} imageClassName="h-36 sm:h-44 md:h-48" />
                 ))}
               </div>
             ) : sorted.length === 0 ? (
@@ -495,8 +452,6 @@ export const ShopCatalogPage = ({ onNavigate }) => {
                   const prodImg = item.image || getProductFallbackImage(item.name);
                   const catName = item.categoryName || 'General';
                   const brandName = item.brandName || '';
-                  const price = item.price || 0;
-                  const mrp = item.mrp || 0;
 
                   return (
                     <div
@@ -560,19 +515,8 @@ export const ShopCatalogPage = ({ onNavigate }) => {
                         </h3>
                       </div>
 
-                      {/* Price Row & Action Button */}
-                      <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-between">
-                        <div>
-                          <span className="text-xs sm:text-sm font-black text-[#18308C] block leading-tight">
-                            {price > 0 ? `₹${price}` : 'In Store'}
-                          </span>
-                          {mrp > price && (
-                            <span className="text-[9px] sm:text-[10px] text-slate-400 line-through">
-                              ₹{mrp}
-                            </span>
-                          )}
-                        </div>
-
+                      {/* Action Button */}
+                      <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-end">
                         <button
                           onClick={() => onNavigate?.(`product/${navTargetId}`)}
                           className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-[#FF7622] text-white text-[10px] sm:text-xs font-black hover:bg-[#e06115] active:scale-95 transition-all shadow-2xs"

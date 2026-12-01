@@ -9,6 +9,13 @@
   font-family: 'Manrope', sans-serif !important;
 }
 
+/* Safety net: never let one over-wide element make the whole page side-scroll on phones.
+   `clip` (not `hidden`) so position: sticky headers keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 :root {
   --primary: #18308c;         /* Al Salhiya Royal Blue - brand primary */
   --primary-hover: #122470;   /* Deep Royal Blue - hover & active buttons */
@@ -242,6 +249,30 @@ footer.storefront-footer {
   animation: range-card-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Skeleton shimmer placeholder (used instead of spinners / "Loading..." text).
+   In the components layer so Tailwind bg-/rounded- utilities can override it. */
+@layer components {
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: #e9edf3;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+    animation: shimmer-sweep 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 /* Infinite single-row marquee (floats to the right) */
 @keyframes marquee-right {
   from {
@@ -323,5 +354,9 @@ footer.storefront-footer {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .shimmer::after {
+    animation: none !important;
   }
 }

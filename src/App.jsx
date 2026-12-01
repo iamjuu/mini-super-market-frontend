@@ -6,6 +6,7 @@ import { Login } from './pages/auth/Login';
 
 // User / Customer Components
 import { UserLayout } from './components/layout/UserLayout';
+import { Shimmer, ProductCardShimmer } from './components/common/Shimmer';
 import { UserDashboard } from './pages/user/dashboard/Dashboard';
 import { AboutPage } from './pages/user/about/AboutPage';
 import { ShopCatalogPage } from './pages/user/shop/ShopCatalogPage';
@@ -156,10 +157,31 @@ const AdminRouter = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FD] flex items-center justify-center text-slate-500 text-xs">
-        <div className="flex flex-col items-center space-y-3">
-          <div className="w-8 h-8 rounded-full border-2 border-[#FF7622] border-t-transparent animate-spin"></div>
-          <p className="font-semibold text-slate-700">Authenticating Session...</p>
+      <div className="min-h-screen bg-[#F8F9FA]" aria-busy="true">
+        {/* Header skeleton */}
+        <div className="bg-white border-b border-slate-200/80 px-4 md:px-8 py-3.5">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Shimmer className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl shrink-0" />
+              <div className="space-y-1.5 min-w-0">
+                <Shimmer className="h-4 w-40 sm:w-56 max-w-full rounded" />
+                <Shimmer className="h-2.5 w-24 rounded" />
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Shimmer className="h-8 w-8 rounded-xl" />
+              <Shimmer className="h-8 w-8 rounded-full" />
+            </div>
+          </div>
+        </div>
+        {/* Content skeleton */}
+        <div className="max-w-7xl mx-auto px-4 pt-4 space-y-4">
+          <Shimmer className="h-40 sm:h-64 w-full rounded-2xl" />
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+            {[1, 2, 3, 4].map((i) => (
+              <ProductCardShimmer key={i} />
+            ))}
+          </div>
         </div>
       </div>
     );

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import ApiClient from '../../../api/client';
 import { cn } from '../../../lib/utils';
+import { Shimmer, ProductCardShimmer } from '../../../components/common/Shimmer';
 
 // Helper to remove weight/quantity like (500g), (1kg), - 500g, etc.
 const cleanProductName = (name = '') => {
@@ -155,10 +156,46 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center p-8">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-3 border-[#FF7622] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-bold text-slate-500">Loading catalog item...</p>
+      <div className="min-h-screen bg-[#F8F9FA] pb-28" aria-busy="true">
+        {/* Top bar skeleton */}
+        <div className="sticky top-0 z-30 bg-white/95 border-b border-slate-200/80 px-4 py-3 shadow-2xs">
+          <div className="max-w-2xl md:max-w-4xl lg:max-w-5xl xl:max-w-7xl mx-auto flex items-center justify-between">
+            <Shimmer className="h-7 w-[72px] rounded-full" />
+            <Shimmer className="h-6 w-24 rounded-full" />
+            <Shimmer className="h-8 w-8 rounded-full" />
+          </div>
+        </div>
+
+        <div className="max-w-2xl md:max-w-4xl lg:max-w-5xl xl:max-w-7xl mx-auto px-4 pt-4 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start">
+            {/* Image card skeleton */}
+            <div className="md:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs">
+              <Shimmer className="w-full aspect-square sm:aspect-[4/3] rounded-xl" />
+            </div>
+
+            {/* Details card skeleton */}
+            <div className="md:col-span-5 bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-2xs space-y-4">
+              <Shimmer className="h-6 sm:h-8 w-4/5 rounded-lg" />
+              <div className="pt-3 border-t border-slate-100 space-y-2">
+                <Shimmer className="h-3 w-full rounded" />
+                <Shimmer className="h-3 w-11/12 rounded" />
+                <Shimmer className="h-3 w-3/5 rounded" />
+              </div>
+            </div>
+          </div>
+
+          {/* Recommended products skeleton */}
+          <div className="pt-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <Shimmer className="h-4 w-40 rounded" />
+              <Shimmer className="h-3 w-16 rounded" />
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+              {[1, 2, 3, 4].map((i) => (
+                <ProductCardShimmer key={i} imageClassName="h-36 sm:h-44" />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     );

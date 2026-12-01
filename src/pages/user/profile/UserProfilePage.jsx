@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import ApiClient from '../../../api/client';
+import { Shimmer } from '../../../components/common/Shimmer';
 
 export const UserProfilePage = ({ onNavigate, initialTab = 'profile' }) => {
   const { user, logout } = useAuth();
@@ -687,9 +688,40 @@ export const UserProfilePage = ({ onNavigate, initialTab = 'profile' }) => {
 
             {/* Orders Feed */}
             {loadingOrders ? (
-              <div className="py-20 text-center space-y-3">
-                <div className="w-10 h-10 border-3 border-[#FF7622] border-t-transparent rounded-full animate-spin mx-auto" />
-                <p className="text-xs font-bold text-slate-400">Loading your genuine orders...</p>
+              <div className="space-y-6" aria-busy="true">
+                {[1, 2].map((i) => (
+                  <div key={i} className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+                    {/* Card top bar: order id, status, store, date */}
+                    <div className="p-5 sm:p-6 border-b border-slate-100 bg-[#FCFDFE] space-y-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <Shimmer className="h-7 w-28 rounded-xl" />
+                        <Shimmer className="h-7 w-24 rounded-full" />
+                        <Shimmer className="h-7 w-36 rounded-xl" />
+                      </div>
+                      <div className="flex flex-wrap gap-4">
+                        <Shimmer className="h-3 w-32 rounded" />
+                        <Shimmer className="h-3 w-28 rounded" />
+                      </div>
+                    </div>
+                    {/* Card body: progress + items */}
+                    <div className="p-5 sm:p-6 space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        {[1, 2, 3, 4].map((s) => (
+                          <Shimmer key={s} className="h-8 w-8 rounded-full shrink-0" />
+                        ))}
+                      </div>
+                      {[1, 2].map((r) => (
+                        <div key={r} className="flex items-center gap-3">
+                          <Shimmer className="h-12 w-12 rounded-xl shrink-0" />
+                          <div className="flex-1 space-y-2">
+                            <Shimmer className="h-3 w-2/3 rounded" />
+                            <Shimmer className="h-3 w-1/3 rounded" />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : filteredOrders.length > 0 ? (
               <div className="space-y-6">
@@ -1274,9 +1306,21 @@ export const UserProfilePage = ({ onNavigate, initialTab = 'profile' }) => {
               </div>
 
               {loadingAddresses ? (
-                <div className="py-8 text-center text-xs text-slate-400">
-                  <Clock className="w-5 h-5 mx-auto mb-2 animate-spin text-[#FF7622]" />
-                  Loading delivery locations...
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4" aria-busy="true">
+                  {[1, 2].map((i) => (
+                    <div key={i} className="p-5 rounded-2xl border border-slate-200 bg-white space-y-3.5">
+                      <div className="flex items-center gap-3">
+                        <Shimmer className="h-9 w-9 rounded-xl shrink-0" />
+                        <Shimmer className="h-4 w-24 rounded" />
+                      </div>
+                      <Shimmer className="h-3 w-full rounded" />
+                      <Shimmer className="h-3 w-3/4 rounded" />
+                      <div className="flex gap-2 pt-1">
+                        <Shimmer className="h-7 w-16 rounded-lg" />
+                        <Shimmer className="h-7 w-16 rounded-lg" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ) : userAddresses.length === 0 ? (
                 <div className="text-center py-10 space-y-3 bg-[#FAFBFD] rounded-2xl border border-slate-100">

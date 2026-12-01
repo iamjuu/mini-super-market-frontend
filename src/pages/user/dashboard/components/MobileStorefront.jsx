@@ -38,6 +38,7 @@ import { useAuth } from '../../../../context/AuthContext';
 import { usePlatform } from '../../../../context/PlatformContext';
 import ApiClient from '../../../../api/client';
 import { cn } from '../../../../lib/utils';
+import { Shimmer, ProductCardShimmer } from '../../../../components/common/Shimmer';
 
 // Fallback category images by keyword
 const getCategoryFallbackImage = (name = '') => {
@@ -209,22 +210,18 @@ export const MobileStorefront = ({ onNavigate }) => {
   const isDraggingRef = useRef(false);
   const hasDraggedRef = useRef(false);
 
-  // Circular Category Auto-Scroll into view when switching categories
-  const circularCategoryScrollRef = useRef(null);
-  useEffect(() => {
-    if (circularCategoryScrollRef.current && selectedCategoryId) {
-      const activeEl = circularCategoryScrollRef.current.querySelector(
-        `[data-category-id="${selectedCategoryId}"]`
-      );
-      if (activeEl) {
-        activeEl.scrollIntoView({
-          behavior: 'smooth',
-          block: 'nearest',
-          inline: 'center'
-        });
-      }
-    }
-  }, [selectedCategoryId]);
+  // Floating category strip (same infinite marquee as the web storefront); pauses while touched
+  const [isCategoryStripPaused, setIsCategoryStripPaused] = useState(false);
+  const categoryStripResumeRef = useRef(null);
+  const pauseCategoryStrip = () => {
+    clearTimeout(categoryStripResumeRef.current);
+    setIsCategoryStripPaused(true);
+  };
+  const resumeCategoryStrip = () => {
+    clearTimeout(categoryStripResumeRef.current);
+    categoryStripResumeRef.current = setTimeout(() => setIsCategoryStripPaused(false), 1500);
+  };
+  useEffect(() => () => clearTimeout(categoryStripResumeRef.current), []);
 
   // Fetch catalog collections
   useEffect(() => {
@@ -394,7 +391,18 @@ export const MobileStorefront = ({ onNavigate }) => {
     }, 2000);
   };
 
-  // With a single category, hide "All" and keep that category selected by default
+  // Repeat the category list enough times that the looping strip always fills the screen.
+  // Copies must be even because the marquee keyframe shifts by exactly -50%.
+  const CATEGORY_ITEM_WIDTH = 82; // 72px button + 10px gap
+  const categoryStripCopies = categories.length
+    ? 2 * Math.max(1, Math.ceil(480 / (categories.length * CATEGORY_ITEM_WIDTH)))
+    : 0;
+  const categoryStripItems = useMemo(
+    () => Array.from({ length: categoryStripCopies }, () => categories).flat(),
+    [categories, categoryStripCopies]
+  );
+
+  // With a single category, keep that category selected by default
   const singleCategoryId = categories.length === 1 ? categories[0]._id : null;
   const defaultCategoryId = singleCategoryId || 'ALL';
   useEffect(() => {
@@ -762,7 +770,18 @@ export const MobileStorefront = ({ onNavigate }) => {
           </button>
         </div>
 
-        {bestOfferProducts.length > 0 ? (
+        {isLoading ? (
+          /* Offer banner skeleton — same size/shape as a real deal card */
+          <div className="rounded-2xl shimmer bg-orange-100 min-h-[140px] p-4 flex items-center justify-between" aria-busy="true">
+            <div className="flex-1 pr-3 space-y-2">
+              <div className="h-4 w-24 rounded-full bg-white/60" />
+              <div className="h-4 w-3/4 rounded bg-white/70" />
+              <div className="h-3 w-2/3 rounded bg-white/50" />
+              <div className="h-6 w-20 rounded-full bg-white/80 mt-3" />
+            </div>
+            <div className="w-24 h-24 rounded-xl bg-white/50 shrink-0" />
+          </div>
+        ) : bestOfferProducts.length > 0 ? (
           <div className="relative group select-none">
             {/* Carousel Viewport Container */}
             <div 
@@ -815,23 +834,13 @@ export const MobileStorefront = ({ onNavigate }) => {
                         </p>
 
                         <div className="mt-2.5 flex items-center space-x-2">
-                          {Number(prod?.offerPrice ?? prod?.price) > 0 && (
-                            <span className="text-base font-black text-white">
-                              ₹{prod?.offerPrice ?? prod?.price}
-                            </span>
-                          )}
-                          {Number(prod?.offerPrice ?? prod?.price) > 0 && (prod?.actualPrice || prod?.mrp) > (prod?.offerPrice ?? prod?.price) && (
-                            <span className="text-xs text-white/70 line-through">
-                              ₹{prod?.actualPrice || prod?.mrp}
-                            </span>
-                          )}
                           <button
                             onClick={(e) => {
                               if (hasDraggedRef.current) return;
                               onNavigate?.(`product/${prod._id}`);
                             }}
                             className={cn(
-                              "ml-2 px-2.5 py-1 rounded-full bg-white text-[10px] font-black shadow-xs active:scale-95 transition-all hover:bg-white/95",
+                              "px-2.5 py-1 rounded-full bg-white text-[10px] font-black shadow-xs active:scale-95 transition-all hover:bg-white/95",
                               accentColor
                             )}
                           >
@@ -917,53 +926,38 @@ export const MobileStorefront = ({ onNavigate }) => {
         id="daily-categories-block" 
         className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs py-2 px-4 mt-4 transition-all"
       >
-        {/* Circular Categories Horizontal Scroll Row */}
-        <div 
-          ref={circularCategoryScrollRef}
-          className="flex items-start space-x-2.5 overflow-x-auto no-scrollbar py-1"
-        >
-          {/* 'All Items' Circular Button (hidden when there is only one category) */}
-          {!singleCategoryId && (
-          <button
-            data-category-id="ALL"
-            onClick={() => handleSelectCategory('ALL')}
-            className={cn(
-              "flex flex-col items-center space-y-1.5 shrink-0 group w-[72px] transition-all",
-              animatingCatId === 'ALL' ? "animate-category-bounce" : "active:scale-95 transition-transform"
-            )}
-          >
-            <div className={cn(
-              "w-16 h-16 min-w-[64px] min-h-[64px] max-w-[64px] max-h-[64px] aspect-square rounded-full overflow-hidden transition-all duration-300 relative flex items-center justify-center shrink-0",
-              selectedCategoryId === 'ALL'
-                ? "bg-[#181C2E] text-white border-[2.5px] border-[#181C2E] shadow-[0_4px_14px_rgba(24,28,46,0.35)] scale-105"
-                : "bg-slate-100 text-slate-700 border-2 border-slate-200 hover:border-slate-300"
-            )}>
-              <Grid className={cn(
-                "w-7 h-7 shrink-0 transition-transform duration-300",
-                selectedCategoryId === 'ALL' ? "scale-110" : "group-hover:scale-105"
-              )} />
-            </div>
-            <div className="flex flex-col items-center">
-              {selectedCategoryId === 'ALL' && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#181C2E] animate-pulse mt-0.5" />
-              )}
-            </div>
-          </button>
-          )}
+        {/* Category circles skeleton while loading */}
+        {isLoading && (
+          <div className="flex items-start overflow-hidden py-1" aria-busy="true">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Shimmer key={i} className="w-16 h-16 rounded-full shrink-0 mr-[18px]" />
+            ))}
+          </div>
+        )}
 
-          {/* Dynamic DB Categories with Clean Single Border */}
-          {categories.map((cat) => {
+        {/* Circular Categories — floating infinite marquee (matches web storefront) */}
+        <div
+          className="overflow-hidden py-1"
+          onTouchStart={pauseCategoryStrip}
+          onTouchEnd={resumeCategoryStrip}
+          onTouchCancel={resumeCategoryStrip}
+        >
+          <div
+            className="flex items-start w-max animate-marquee-right"
+            style={{ animationPlayState: isCategoryStripPaused ? 'paused' : 'running' }}
+          >
+          {categoryStripItems.map((cat, idx) => {
             const isSelected = selectedCategoryId === cat._id;
             const isBouncing = animatingCatId === cat._id;
             const catImg = cat.image || getCategoryFallbackImage(cat.name);
 
             return (
               <button
-                key={cat._id}
+                key={`${cat._id}-${idx}`}
                 data-category-id={cat._id}
                 onClick={() => handleSelectCategory(cat._id)}
                 className={cn(
-                  "flex flex-col items-center space-y-1.5 shrink-0 group w-[72px] transition-all",
+                  "flex flex-col items-center space-y-1.5 shrink-0 group w-[72px] mr-2.5 transition-all",
                   isBouncing ? "animate-category-bounce" : "active:scale-95 transition-transform"
                 )}
               >
@@ -994,6 +988,7 @@ export const MobileStorefront = ({ onNavigate }) => {
               </button>
             );
           })}
+          </div>
         </div>
       </section>
 
@@ -1065,16 +1060,9 @@ export const MobileStorefront = ({ onNavigate }) => {
         )}
 
         {isLoading ? (
-          <div className="grid grid-cols-2 gap-3">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-64 rounded-2xl bg-white border border-slate-200 p-3 flex flex-col justify-between animate-pulse">
-                <div className="h-36 rounded-xl bg-slate-100 w-full" />
-                <div className="space-y-1.5 py-1">
-                  <div className="h-3.5 bg-slate-100 rounded w-3/4" />
-                  <div className="h-2.5 bg-slate-100 rounded w-1/2" />
-                </div>
-                <div className="h-7 bg-slate-100 rounded-lg w-full" />
-              </div>
+          <div className="grid grid-cols-2 gap-3" aria-busy="true">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <ProductCardShimmer key={i} />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
@@ -1109,8 +1097,6 @@ export const MobileStorefront = ({ onNavigate }) => {
                 const prodImg = p.image || getProductFallbackImage(p.name);
                 const catName = p.categoryName || (typeof p.categoryId === 'object' ? p.categoryId?.name : '') || 'General';
                 const brandName = p.brandName || (typeof p.brandId === 'object' ? p.brandId?.name : '') || '';
-                const price = p.price || 0;
-                const mrp = p.mrp || 0;
 
                 return (
                   <div
@@ -1167,19 +1153,8 @@ export const MobileStorefront = ({ onNavigate }) => {
                       </h3>
                     </div>
 
-                    {/* Price Row & Action Button */}
-                    <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-between">
-                      <div>
-                        <span className="text-xs font-black text-[#18308C] block leading-tight">
-                          {price > 0 ? `₹${price}` : t.inStore}
-                        </span>
-                        {mrp > price && (
-                          <span className="text-[9px] text-slate-400 line-through">
-                            ₹${mrp}
-                          </span>
-                        )}
-                      </div>
-
+                    {/* Action Button */}
+                    <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-end">
                       <button
                         onClick={() => onNavigate?.(`product/${p._id}`)}
                         className="px-2.5 py-1 rounded-lg bg-[#FF7622] text-white text-[10px] font-black hover:bg-[#e06115] active:scale-95 transition-all shadow-2xs"

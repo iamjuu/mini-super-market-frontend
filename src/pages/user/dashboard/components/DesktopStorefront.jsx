@@ -15,6 +15,7 @@ import ApiClient from '../../../../api/client';
 import { Button } from '../../../../components/ui/button';
 import { Badge } from '../../../../components/ui/badge';
 import { cn } from '../../../../lib/utils';
+import { Shimmer, ProductCardShimmer } from '../../../../components/common/Shimmer';
 import { usePlatform } from '../../../../context/PlatformContext';
 
 // Fallback high-quality food/grocery images by keyword
@@ -378,8 +379,8 @@ export const DesktopStorefront = ({ onNavigate }) => {
             <div className="flex items-center gap-10 overflow-hidden py-4">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="flex flex-col items-center gap-4 shrink-0">
-                  <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#efe8dc] animate-pulse" />
-                  <div className="h-3 w-20 rounded-full bg-[#efe8dc] animate-pulse" />
+                  <Shimmer className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#efe8dc]" />
+                  <Shimmer className="h-3 w-20 rounded-full bg-[#efe8dc]" />
                 </div>
               ))}
             </div>
@@ -502,10 +503,6 @@ export const DesktopStorefront = ({ onNavigate }) => {
             {/* Offer Banners Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {offers.slice(0, 4).map((offer, idx) => {
-                const discount = offer.actualPrice && Number(offer.actualPrice) > Number(offer.offerPrice)
-                  ? Math.round(((Number(offer.actualPrice) - Number(offer.offerPrice)) / Number(offer.actualPrice)) * 100)
-                  : null;
-
                 const fallbackImg = getProductFallbackImage(offer.title);
                 const bannerImg = offer.image || fallbackImg;
 
@@ -536,23 +533,7 @@ export const DesktopStorefront = ({ onNavigate }) => {
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                      <div className="flex items-baseline space-x-2">
-                        <span className="text-base font-black text-[#18308C]">
-                          ₹{offer.offerPrice}
-                        </span>
-                        {offer.actualPrice && Number(offer.actualPrice) > Number(offer.offerPrice) && (
-                          <span className="text-xs text-slate-400 line-through">
-                            ₹{offer.actualPrice}
-                          </span>
-                        )}
-                        {discount && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-orange-100 text-[#FF7824] text-[10px] font-black border border-orange-200/60">
-                            -{discount}%
-                          </span>
-                        )}
-                      </div>
-
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end">
                       <button
                         onClick={() => {
                           if (offer.productId) {
@@ -617,50 +598,11 @@ export const DesktopStorefront = ({ onNavigate }) => {
             </div>
           )}
 
-          {/* Brands Filter Pill Bar (if brands exist) */}
-          {brands.length > 0 && (
-            <div className="flex items-center space-x-2 overflow-x-auto pb-1 text-xs">
-              <span className="font-bold text-slate-400 shrink-0 text-[11px] uppercase tracking-wider">{t.brandsLabel}</span>
-              <button
-                onClick={() => setSelectedBrand('ALL')}
-                className={cn(
-                  'px-3 py-1 rounded-lg font-bold text-[11px] transition-colors shrink-0',
-                  selectedBrand === 'ALL'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                )}
-              >
-                {t.allBrands}
-              </button>
-              {brands.map((b) => (
-                <button
-                  key={b._id}
-                  onClick={() => setSelectedBrand(b.name)}
-                  className={cn(
-                    'px-3 py-1 rounded-lg font-bold text-[11px] transition-colors shrink-0 border',
-                    selectedBrand.toLowerCase() === b.name.toLowerCase()
-                      ? 'bg-slate-800 text-white border-slate-800'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
-                  )}
-                >
-                  {b.name}
-                </button>
-              ))}
-            </div>
-          )}
-
           {/* Products Grid */}
           {isLoading ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
               {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <div key={i} className="h-72 rounded-2xl bg-white border border-slate-200 animate-pulse p-3 sm:p-4 flex flex-col justify-between">
-                  <div className="h-40 sm:h-52 rounded-xl bg-slate-100 w-full" />
-                  <div className="space-y-2 py-2">
-                    <div className="h-4 bg-slate-100 rounded-md w-3/4" />
-                    <div className="h-3 bg-slate-100 rounded-md w-1/2" />
-                  </div>
-                  <div className="h-8 bg-slate-100 rounded-lg w-full" />
-                </div>
+                <ProductCardShimmer key={i} className="sm:p-4" imageClassName="h-40 sm:h-48 md:h-52" />
               ))}
             </div>
           ) : filteredProducts.length === 0 ? (
@@ -851,13 +793,6 @@ export const DesktopStorefront = ({ onNavigate }) => {
                 <p className="text-xs text-stone-500 leading-relaxed font-normal">
                   {quickViewProduct.description || 'Verified product in stock at Al Salhiya Center For Catering.'}
                 </p>
-
-                <div className="pt-2 flex items-baseline space-x-2">
-                  <span className="text-xs font-bold text-slate-400">{t.inStorePrice}:</span>
-                  <span className="text-lg font-black text-[#FF7622]">
-                    {quickViewProduct.price ? `₹${Number(quickViewProduct.price).toFixed(2)}` : t.inStore}
-                  </span>
-                </div>
               </div>
             </div>
 
