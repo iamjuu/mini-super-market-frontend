@@ -297,8 +297,7 @@ export const MobileStorefront = ({ onNavigate }) => {
     return [...products]
       .filter((p) => p.isActive !== false)
       .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
-      .slice(0, 5)
-      .map((p) => ({ ...p, tagBadge: p.tagBadge || '✨ New Arrival' }));
+      .slice(0, 5);
   }, [dashboardOffers, products]);
 
   // Carousel auto-play (smoothly transitions deals every 4s, pauses on touch/drag/hover)
@@ -823,9 +822,11 @@ export const MobileStorefront = ({ onNavigate }) => {
                     >
                       {/* Left Content */}
                       <div className="flex-1 pr-3 z-10">
-                        <span className="inline-block px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-black tracking-wider uppercase mb-1.5 shadow-2xs">
-                          {prod?.tagBadge || '⭐ Deal of the Day'}
-                        </span>
+                        {prod?.tagBadge && (
+                          <span className="inline-block px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-black tracking-wider uppercase mb-1.5 shadow-2xs">
+                            {prod.tagBadge}
+                          </span>
+                        )}
                         <h3 className="text-base font-black text-white line-clamp-1 leading-tight">
                           {prod?.title || prod?.name}
                         </h3>
