@@ -278,7 +278,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
             </h1>
 
             {/* Price Row (hidden on mobile) */}
-            <div className="hidden md:flex items-baseline gap-2.5">
+            {/* <div className="hidden md:flex items-baseline gap-2.5">
               <span className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 ₹{Number(product.price).toFixed(2)}
               </span>
@@ -292,7 +292,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
                   {String(product.discount).replace(/^-+/, '')} OFF
                 </span>
               )}
-            </div>
+            </div> */}
 
             {/* Description */}
             {product.description && (

@@ -754,12 +754,12 @@ export const DesktopStorefront = ({ onNavigate }) => {
 
                       {/* Bottom Row: Price & View Details Action */}
                       <div className="pt-2.5 sm:pt-4 border-t border-slate-100 mt-2.5 sm:mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
+                        {/* <div>
                           <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 block uppercase">{t.inStorePrice}</span>
                           <span className="text-xs sm:text-base font-black text-[#FF7622]">
                             {p.price ? `₹${Number(p.price).toFixed(2)}` : t.inStore}
                           </span>
-                        </div>
+                        </div> */}
 
                         <button
                           onClick={() => setQuickViewProduct({ ...p, image: prodImg, catName, subName, brandName })}
