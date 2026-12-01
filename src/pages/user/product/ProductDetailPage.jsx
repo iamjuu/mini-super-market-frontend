@@ -415,17 +415,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
                   </div>
 
                   {/* Bottom Row: Price & Details Action */}
-                  <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-between gap-1.5">
-                    <div className="hidden md:block min-w-0 flex-1">
-                      <span className="text-xs sm:text-sm font-bold text-[#18308C] leading-none block truncate">
-                        {item.price ? `₹${Number(item.price).toFixed(2)}` : 'In Store'}
-                      </span>
-                      {item.originalPrice > item.price && (
-                        <span className="text-[10px] text-slate-400 line-through leading-none block mt-0.5">
-                          ₹{Number(item.originalPrice).toFixed(2)}
-                        </span>
-                      )}
-                    </div>
+                  <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-end gap-1.5">
 
                     <button
                       onClick={() => {
@@ -515,17 +505,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
                   </div>
 
                   {/* Bottom Row: Price & Details Action */}
-                  <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-between gap-1.5">
-                    <div className="hidden md:block min-w-0 flex-1">
-                      <span className="text-xs sm:text-sm font-bold text-[#18308C] leading-none block truncate">
-                        {item.price ? `₹${Number(item.price).toFixed(2)}` : 'In Store'}
-                      </span>
-                      {item.originalPrice > item.price && (
-                        <span className="text-[10px] text-slate-400 line-through leading-none block mt-0.5">
-                          ₹{Number(item.originalPrice).toFixed(2)}
-                        </span>
-                      )}
-                    </div>
+                  <div className="pt-2 border-t border-slate-100 mt-2 flex items-center justify-end gap-1.5">
 
                     <button
                       onClick={() => {

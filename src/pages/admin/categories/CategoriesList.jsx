@@ -873,38 +873,6 @@ export const CategoriesList = ({ defaultTab = 'categories' }) => {
                       </span>
                     </div>
                   </div>
-
-                  {/* Preset Photos for 1-click selection */}
-                  <div className="p-3 rounded-2xl bg-[#f0f2fb] border border-slate-200">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold text-[#8a87a6] uppercase tracking-wider">
-                        Quick Preset High-Res Photos
-                      </span>
-                      <span className="text-[10px] text-slate-400">Click to autofill photo</span>
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                      {PRESET_CATEGORIES.map((preset, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => {
-                            setImageLoadError(false);
-                            setFormData((prev) => ({ ...prev, image: preset.image }));
-                          }}
-                          className={`flex items-center space-x-2 p-1.5 rounded-xl border bg-white text-left transition-all hover:border-[#6339f4] hover:shadow-xs group ${
-                            formData.image === preset.image ? 'border-[#6339f4] ring-2 ring-[#6339f4]/20' : 'border-slate-200'
-                          }`}
-                        >
-                          <img
-                            src={preset.image}
-                            alt={preset.name}
-                            className="w-7 h-7 rounded-lg object-cover shrink-0 group-hover:scale-105 transition-transform"
-                          />
-                          <span className="text-[10px] font-bold text-slate-700 truncate">{preset.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
                 </div>
 
                 {/* 4. Active Toggle */}
