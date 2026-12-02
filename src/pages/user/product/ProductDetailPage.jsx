@@ -212,7 +212,7 @@ export const ProductDetailPage = ({ productId = 'prod-chk-2', onNavigate }) => {
             onClick={() => onNavigate?.('home')}
             className="px-4 py-2 rounded-xl bg-[#FF7622] text-white text-xs font-bold"
           >
-            Back to Supermarket
+            Back to Catalog
           </button>
         </div>
       </div>

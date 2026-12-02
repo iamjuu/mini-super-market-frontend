@@ -3,15 +3,15 @@ export default {
   selectLanguage: 'भाषा चुनें',
   selectLang: 'भाषा चुनें / Select Language',
   language: 'भाषा',
-  topBanner: 'डिजिटल कैटलॉग: अल सल्हिया सुपरमार्केट स्टोर उत्पाद निर्देशिका',
+  topBanner: 'डिजिटल कैटलॉग: अल सल्हिया सेंटर फॉर कैटरिंग उत्पाद निर्देशिका',
   adminReturn: '⚡ एडमिन कंसोल पर वापस जाएं',
   home: 'होम',
   productCatalog: 'उत्पाद कैटलॉग',
   catalog: 'उत्पाद कैटलॉग',
-  about: 'सुपरमार्केट के बारे में',
+  about: 'हमारी कहानी',
   contact: 'संपर्क और स्थान',
   browseCatalog: 'कैटलॉग देखें',
-  searchPlaceholder: 'सुपरमार्केट में उत्पाद, श्रेणियां, ब्रांड खोजें...',
+  searchPlaceholder: 'उत्पाद, श्रेणियां, ब्रांड खोजें...',
   searchPlaceholderMobile: 'किराना, डेयरी, दैनिक डील्स खोजें...',
   catalogResults: 'कैटलॉग परिणाम',
   noProductsFoundMatching: 'के लिए कोई उत्पाद नहीं मिला',
@@ -32,7 +32,7 @@ export default {
 
   // Categories & Step 1
   step1Tag: 'चरण 1: एक श्रेणी चुनें',
-  categoriesTitle: 'सुपरमार्केट श्रेणियां',
+  categoriesTitle: 'उत्पाद श्रेणियां',
   categoriesDesc: 'उप-श्रेणियां और उपलब्ध उत्पाद देखने के लिए किसी भी श्रेणी पर क्लिक करें',
   allItems: 'सभी सामान',
   entireStore: 'पूरा स्टोर',
@@ -40,7 +40,7 @@ export default {
 
   // Offers & Deals
   promotionsTag: 'सीमित इन-स्टोर प्रचार',
-  dealsTitle: 'सुपरमार्केट ऑफ़र और डील्स',
+  dealsTitle: 'ऑफ़र और डील्स',
   activeDiscounts: '⚡ सक्रिय इन-स्टोर छूट',
   specialOffer: '⭐ विशेष ऑफ़र',
   bestOffers: 'सर्वश्रेष्ठ ऑफ़र और डील्स',
@@ -59,7 +59,7 @@ export default {
   openHours: 'सुबह 8 बजे - रात 11 बजे खुला',
   verifiedFresh: 'ताजा और प्रमाणित',
   freshLabel: '100% ताजा स्टॉक',
-  supermarketProducts: 'सुपरमार्केट उत्पाद',
+  supermarketProducts: 'हमारे उत्पाद',
   viewAll: 'सभी देखें',
 
   // Product Display & Price
@@ -85,10 +85,10 @@ export default {
   close: 'बंद करें',
   viewProductPage: 'पूरा उत्पाद पृष्ठ देखें',
 
-  // Supermarket Footer
+  // Footer
   quickLinks: 'त्वरित लिंक',
   ourStory: 'हमारी कहानी',
   media: 'मीडिया',
   getInTouch: 'संपर्क करें',
-  copyright: '© 2026 अल सल्हिया सुपरमार्केट • सर्वाधिकार सुरक्षित।',
+  copyright: '© 2026 अल सल्हिया सेंटर फॉर कैटरिंग • सर्वाधिकार सुरक्षित।',
 };

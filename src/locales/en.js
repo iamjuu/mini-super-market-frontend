@@ -32,7 +32,7 @@ export default {
 
   // Categories & Step 1
   step1Tag: 'Step 1: Choose a Category',
-  categoriesTitle: 'Supermarket Categories',
+  categoriesTitle: 'Product Categories',
   categoriesDesc: 'Click on any category to view its subcategories and available products',
   allItems: 'All Items',
   entireStore: 'Entire Store',
@@ -40,7 +40,7 @@ export default {
 
   // Offers & Deals
   promotionsTag: 'Limited In-Store Promotions',
-  dealsTitle: 'Supermarket Offer Banners & Deals',
+  dealsTitle: 'Offer Banners & Deals',
   activeDiscounts: '⚡ Active In-Store Discounts',
   specialOffer: '⭐ Special Offer',
   bestOffers: 'Best Offers & Deals',
@@ -59,7 +59,7 @@ export default {
   openHours: 'Open 8 AM - 11 PM',
   verifiedFresh: 'Verified Fresh',
   freshLabel: '100% In-Store Fresh',
-  supermarketProducts: 'Supermarket Products',
+  supermarketProducts: 'Our Products',
   viewAll: 'View All',
 
   // Product Display & Price
@@ -85,7 +85,7 @@ export default {
   close: 'Close',
   viewProductPage: 'View Full Product Page',
 
-  // Supermarket Footer
+  // Footer
   quickLinks: 'Quick links',
   ourStory: 'Our Story',
   media: 'Media',

@@ -32,19 +32,19 @@ export const ContactPage = ({ onNavigate }) => {
   const faqs = [
     {
       q: `Does ${brandName} sell directly to consumers?`,
-      a: 'We are a manufacturing and wholesale company. Our products are supplied to supermarket and retail partners. This catalog helps buyers browse our range for B2B supply.'
+      a: 'We are a manufacturing and wholesale company. Our products are supplied to retail partners. This catalog helps buyers browse our range for B2B supply.'
     },
     {
-      q: 'How can a supermarket partner request supply?',
+      q: 'How can a retail partner request supply?',
       a: 'Contact our sales team by phone or email with your company details and product interest. We will share wholesale availability, SKUs, and distribution options across Kuwait.'
     },
     {
       q: 'Where do you distribute?',
-      a: 'We provide nationwide distribution across Kuwait to supermarket chains and authorized retail partners.'
+      a: 'We provide nationwide distribution across Kuwait to retail chains and authorized partners.'
     },
     {
       q: 'Can I browse the full product catalog online?',
-      a: 'Yes. Use the Product Catalog to explore categories and items we manufacture for supermarket shelves. For wholesale pricing and orders, please contact our B2B team.'
+      a: 'Yes. Use the Product Catalog to explore categories and items we manufacture for retail shelves. For wholesale pricing and orders, please contact our B2B team.'
     }
   ];
 
@@ -60,7 +60,7 @@ export const ContactPage = ({ onNavigate }) => {
           Contact {brandName}
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto font-medium">
-          Wholesale inquiries, supermarket partnerships, and catalog questions — our team is ready to help.
+          Wholesale inquiries, retail partnerships, and catalog questions — our team is ready to help.
         </p>
       </div>
 
@@ -140,7 +140,7 @@ export const ContactPage = ({ onNavigate }) => {
           <div className="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6 text-left">
             <div>
               <h3 className="text-xl font-black text-[#1F2229]">Send a Wholesale Inquiry</h3>
-              <p className="text-xs text-slate-500 mt-0.5">For supermarket buyers and retail partners.</p>
+              <p className="text-xs text-slate-500 mt-0.5">For retail buyers and partners.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs font-bold">
@@ -164,7 +164,7 @@ export const ContactPage = ({ onNavigate }) => {
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      placeholder="e.g. buyer@supermarket.com"
+                      placeholder="e.g. buyer@company.com"
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#FF7622] focus:bg-white"
                     />
                   </div>
@@ -202,7 +202,7 @@ export const ContactPage = ({ onNavigate }) => {
                     rows="4"
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Tell us about your supermarket or retail company..."
+                    placeholder="Tell us about your retail company..."
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#FF7622] focus:bg-white"
                   ></textarea>
                 </div>

@@ -869,7 +869,7 @@ export const AdminProductsList = ({ onNavigate }) => {
                 <div className=''>
                   <label className="block text-xs font-bold text-gray-700 mb-1.5 flex items-center justify-between">
                     <span>In-Store Price (₹) <span className="text-rose-500">*</span></span>
-                    <span className="text-[11px] text-gray-400 font-normal">Supermarket shelf price</span>
+                    <span className="text-[11px] text-gray-400 font-normal">Retail shelf price</span>
                   </label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#6030ea]">₹</span>

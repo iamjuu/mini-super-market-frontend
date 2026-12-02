@@ -29,11 +29,11 @@ export const AboutPage = ({ onNavigate }) => {
             About {brandName}
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-[#1F2229] tracking-tight max-w-3xl mx-auto leading-tight">
-            Supplying Premium Products to Supermarket Partners
+            Supplying Premium Products to Retail Partners
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             {brandName} is a manufacturing and wholesale company. We craft quality products
-            and distribute them to supermarket chains and retail partners across Kuwait —
+            and distribute them to retail chains and partners across Kuwait —
             not a consumer grocery or doorstep delivery service.
           </p>
         </div>
@@ -47,10 +47,10 @@ export const AboutPage = ({ onNavigate }) => {
               Our Mission
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#1F2229] leading-snug">
-              From Our Production Lines to Your Supermarket Shelves
+              From Our Production Lines to Your Store Shelves
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              At {brandName}, we believe supermarket partners deserve reliable supply,
+              At {brandName}, we believe retail partners deserve reliable supply,
               consistent quality, and products built with tradition. {brandTagline}.
               Our catalog helps retailers browse, plan, and order the range we manufacture
               for wholesale distribution.
@@ -58,7 +58,7 @@ export const AboutPage = ({ onNavigate }) => {
             
             <div className="space-y-3 pt-2">
               {[
-                'B2B wholesale supply for supermarket & retail chains',
+                'B2B wholesale supply for retail chains',
                 'Consistent quality from heritage manufacturing (Est. 1991)',
                 'Nationwide Kuwait distribution to partner stores',
                 'Full product catalog for retail buyers & category planners'
@@ -97,7 +97,7 @@ export const AboutPage = ({ onNavigate }) => {
                     className="w-28 h-28 object-contain rounded-2xl bg-white p-2"
                   />
                   <p className="text-white/80 text-xs font-semibold max-w-xs">
-                    Manufacturing · Wholesale · Supermarket Supply
+                    Manufacturing · Wholesale · Retail Supply
                   </p>
                 </div>
               )}
@@ -106,7 +106,7 @@ export const AboutPage = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* How we work with supermarket partners */}
+      {/* How we work with retail partners */}
       <section className="py-14 bg-[#FFF9F5] border-t border-b border-orange-100/60">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-10 space-y-2">
@@ -114,13 +114,13 @@ export const AboutPage = ({ onNavigate }) => {
               B2B Partnership
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-[#1F2229]">
-              Built for Supermarket Buyers
+              Built for Retail Buyers
             </h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: Package, title: 'Product Range', desc: 'Browse our full wholesale catalog by category and brand.' },
-              { icon: Building2, title: 'Retail Ready', desc: 'Packaging and SKUs designed for supermarket shelves.' },
+              { icon: Building2, title: 'Retail Ready', desc: 'Packaging and SKUs designed for retail shelves.' },
               { icon: Truck, title: 'Distribution', desc: 'Reliable supply across Kuwait to partner stores.' },
               { icon: Handshake, title: 'Long-term Supply', desc: 'Stable partnerships with consistent product quality.' },
             ].map((card) => {
@@ -149,7 +149,7 @@ export const AboutPage = ({ onNavigate }) => {
             { num: '1991', label: 'Heritage Since' },
             { num: '100+', label: 'Unique Products' },
             { num: 'Kuwait', label: 'Nationwide Supply' },
-            { num: 'B2B', label: 'Supermarket Partners' }
+            { num: 'B2B', label: 'Retail Partners' }
           ].map((stat, idx) => (
             <div key={idx} className="space-y-1">
               <div className="text-3xl sm:text-4xl font-black text-[#FF7622] font-mono">
@@ -182,7 +182,7 @@ export const AboutPage = ({ onNavigate }) => {
           {[
             {
               name: 'Category Manager',
-              role: 'Regional Supermarket Chain',
+              role: 'Regional Retail Chain',
               quote: `${brandName} keeps our snack aisle stocked with consistent quality and reliable wholesale delivery schedules.`,
               rating: 5
             },
@@ -195,7 +195,7 @@ export const AboutPage = ({ onNavigate }) => {
             {
               name: 'Store Operations',
               role: 'Multi-branch Retailer',
-              quote: 'A dependable manufacturing partner — products arrive retail-ready for supermarket display.',
+              quote: 'A dependable manufacturing partner — products arrive retail-ready for store display.',
               rating: 5
             },
             {
@@ -213,7 +213,7 @@ export const AboutPage = ({ onNavigate }) => {
             {
               name: 'Distribution Manager',
               role: 'Regional Grocery Distributor',
-              quote: 'Reliable lead times and retail-ready packaging help us serve supermarket and convenience-store partners efficiently.',
+              quote: 'Reliable lead times and retail-ready packaging help us serve retail and convenience-store partners efficiently.',
               rating: 5
             }
           ].flatMap((rev) => [rev, rev]).map((rev, idx) => (

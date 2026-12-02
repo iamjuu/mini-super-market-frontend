@@ -103,7 +103,7 @@ export const ShopCatalogPage = ({ onNavigate }) => {
                 discount: discount,
                 isBestOffer: p.isBestOffer || false,
                 image: p.image || getProductFallbackImage(p.name),
-                description: p.description || 'Verified supermarket product available in-store.',
+                description: p.description || 'Verified product available in-store.',
                 unit: p.unit || 'piece',
               };
             });
@@ -235,7 +235,7 @@ export const ShopCatalogPage = ({ onNavigate }) => {
               Al Salhiya Center For Catering Product Catalog
             </h1>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Browse our wholesale product catalog for supermarket partners
+              Browse our wholesale product catalog for retail partners
             </p>
           </div>
 

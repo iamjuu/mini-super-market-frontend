@@ -8,7 +8,7 @@ export default {
   home: 'الرئيسية',
   productCatalog: 'دليل المنتجات',
   catalog: 'دليل المنتجات',
-  about: 'عن السوبرماركت',
+  about: 'قصتنا',
   contact: 'التواصل والموقع',
   browseCatalog: 'تصفح الدليل',
   searchPlaceholder: 'ابحث في المنتجات والأقسام والعلامات التجارية...',
@@ -32,7 +32,7 @@ export default {
 
   // Categories & Step 1
   step1Tag: 'الخطوة 1: اختر القسم',
-  categoriesTitle: 'أقسام السوبرماركت',
+  categoriesTitle: 'أقسام المنتجات',
   categoriesDesc: 'انقر فوق أي قسم لعرض أقسامه الفرعية والمنتجات المتاحة',
   allItems: 'كل المنتجات',
   entireStore: 'كامل المتجر',
@@ -40,7 +40,7 @@ export default {
 
   // Offers & Deals
   promotionsTag: 'عروض حصرية في المتجر',
-  dealsTitle: 'عروض وتخفيضات السوبرماركت',
+  dealsTitle: 'العروض والتخفيضات',
   activeDiscounts: '⚡ خصومات فعالة في المتجر',
   specialOffer: '⭐ عرض خاص',
   bestOffers: 'أفضل العروض والصفقات',
@@ -59,7 +59,7 @@ export default {
   openHours: 'مفتوح 8 ص - 11 م',
   verifiedFresh: 'طازج ومضمون',
   freshLabel: '100% طازج في المتجر',
-  supermarketProducts: 'منتجات السوبرماركت',
+  supermarketProducts: 'منتجاتنا',
   viewAll: 'عرض الكل',
 
   // Product Display & Price
@@ -85,7 +85,7 @@ export default {
   close: 'إغلاق',
   viewProductPage: 'عرض صفحة المنتج الكاملة',
 
-  // Supermarket Footer
+  // Footer
   quickLinks: 'روابط سريعة',
   ourStory: 'قصتنا',
   media: 'الإعلام',

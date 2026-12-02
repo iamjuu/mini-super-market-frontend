@@ -211,17 +211,34 @@ export const MobileStorefront = ({ onNavigate }) => {
   const hasDraggedRef = useRef(false);
 
   // Floating category strip (same infinite marquee as the web storefront); pauses while touched
-  const [isCategoryStripPaused, setIsCategoryStripPaused] = useState(false);
+  // Implemented as a real scroll container (so the user can swipe it) that auto-scrolls via rAF.
+  const categoryStripRef = useRef(null);
+  const categoryStripPausedRef = useRef(false);
+  const categoryStripPosRef = useRef(0);
   const categoryStripResumeRef = useRef(null);
   const pauseCategoryStrip = () => {
     clearTimeout(categoryStripResumeRef.current);
-    setIsCategoryStripPaused(true);
+    categoryStripPausedRef.current = true;
   };
   const resumeCategoryStrip = () => {
     clearTimeout(categoryStripResumeRef.current);
-    categoryStripResumeRef.current = setTimeout(() => setIsCategoryStripPaused(false), 1500);
+    categoryStripResumeRef.current = setTimeout(() => {
+      const el = categoryStripRef.current;
+      if (el) categoryStripPosRef.current = el.scrollLeft;
+      categoryStripPausedRef.current = false;
+    }, 1500);
   };
   useEffect(() => () => clearTimeout(categoryStripResumeRef.current), []);
+  // Keep the loop seamless while the user swipes: the list is two identical halves.
+  const handleCategoryStripScroll = () => {
+    const el = categoryStripRef.current;
+    if (!el || !categoryStripPausedRef.current) return;
+    const half = el.scrollWidth / 2;
+    if (half <= el.clientWidth) return;
+    if (el.scrollLeft <= 0) el.scrollLeft += half;
+    else if (el.scrollLeft >= half) el.scrollLeft -= half;
+    categoryStripPosRef.current = el.scrollLeft;
+  };
 
   // Fetch catalog collections
   useEffect(() => {
@@ -400,6 +417,35 @@ export const MobileStorefront = ({ onNavigate }) => {
     () => Array.from({ length: categoryStripCopies }, () => categories).flat(),
     [categories, categoryStripCopies]
   );
+
+  // Auto-scroll the category strip to the right (content drifts right, like the old marquee)
+  useEffect(() => {
+    const el = categoryStripRef.current;
+    if (!el || !categoryStripItems.length) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    // Start in the middle so both directions have room to scroll
+    el.scrollLeft = el.scrollWidth / 2;
+    categoryStripPosRef.current = el.scrollLeft;
+    if (reduceMotion) return;
+
+    let rafId;
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      const half = el.scrollWidth / 2;
+      if (!categoryStripPausedRef.current && half > el.clientWidth) {
+        const speed = half / 35000; // one full loop every 35s, same as before
+        let pos = categoryStripPosRef.current - speed * dt;
+        if (pos <= 0) pos += half;
+        categoryStripPosRef.current = pos;
+        el.scrollLeft = pos;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [categoryStripItems]);
 
   // With a single category, keep that category selected by default
   const singleCategoryId = categories.length === 1 ? categories[0]._id : null;
@@ -831,7 +877,7 @@ export const MobileStorefront = ({ onNavigate }) => {
                           {prod?.title || prod?.name}
                         </h3>
                         <p className="text-[11px] text-white/85 line-clamp-1 mt-0.5">
-                          {prod?.description || prod?.categoryName || 'Supermarket Special'}
+                          {prod?.description || prod?.categoryName || 'Special Offer'}
                         </p>
 
                         <div className="mt-2.5 flex items-center space-x-2">
@@ -938,15 +984,19 @@ export const MobileStorefront = ({ onNavigate }) => {
 
         {/* Circular Categories — floating infinite marquee (matches web storefront) */}
         <div
-          className="overflow-hidden py-1"
+          ref={categoryStripRef}
+          className="overflow-x-auto overflow-y-hidden py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}
+          onScroll={handleCategoryStripScroll}
           onTouchStart={pauseCategoryStrip}
           onTouchEnd={resumeCategoryStrip}
           onTouchCancel={resumeCategoryStrip}
+          onPointerDown={pauseCategoryStrip}
+          onPointerUp={resumeCategoryStrip}
+          onPointerCancel={resumeCategoryStrip}
+          onWheel={() => { pauseCategoryStrip(); resumeCategoryStrip(); }}
         >
-          <div
-            className="flex items-start w-max animate-marquee-right"
-            style={{ animationPlayState: isCategoryStripPaused ? 'paused' : 'running' }}
-          >
+          <div className="flex items-start w-max">
           {categoryStripItems.map((cat, idx) => {
             const isSelected = selectedCategoryId === cat._id;
             const isBouncing = animatingCatId === cat._id;

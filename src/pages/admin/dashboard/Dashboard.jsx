@@ -162,7 +162,7 @@ export const AdminDashboard = ({ onNavigate }) => {
               1. Categories
             </h3>
             <p className="text-[11px] text-[#8a87a6] mt-0.5">
-              Supermarket departments with image upload
+              Product departments with image upload
             </p>
           </div>
           <div className="flex items-center text-[11px] font-bold text-[#18308c] pt-1">
@@ -266,9 +266,9 @@ export const AdminDashboard = ({ onNavigate }) => {
           <span className="px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider mb-2 inline-block">
             Al Salhiya Center For Catering System
           </span>
-          <h3 className="text-xl font-black">Digital Supermarket In-Store Catalog</h3>
+          <h3 className="text-xl font-black">Al Salhiya Center For Catering — Digital Catalog</h3>
           <p className="text-white/80 text-xs mt-1 max-w-xl">
-            Manage your physical supermarket's online catalog. Create categories with department images, add subcategories, and upload products with high-resolution photos.
+            Manage your online product catalog. Create categories with department images, add subcategories, and upload products with high-resolution photos.
           </p>
         </div>
 

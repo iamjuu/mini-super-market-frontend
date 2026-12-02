@@ -673,7 +673,7 @@ export const CategoriesList = ({ defaultTab = 'categories' }) => {
               <div>
                 <h2 className="text-base font-bold text-[#181829]">Category Details</h2>
                 <p className="text-xs text-[#8a87a6] mt-0.5">
-                  Configure the primary supermarket category name, description, and image.
+                  Configure the primary category name, description, and image.
                 </p>
               </div>
 
@@ -962,7 +962,7 @@ export const CategoriesList = ({ defaultTab = 'categories' }) => {
 
                   <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
                     <span className="text-[9px] font-black uppercase tracking-wider text-amber-300 block mb-0.5">
-                      Supermarket Category
+                      Product Category
                     </span>
                     <h4 className="font-black text-base tracking-tight truncate drop-shadow-md">
                       {formData.name || 'Category Name'}

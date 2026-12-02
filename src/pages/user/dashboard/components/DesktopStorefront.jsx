@@ -690,7 +690,7 @@ export const DesktopStorefront = ({ onNavigate }) => {
 
                         {/* Description (visible on tablet/desktop, compact) */}
                         <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-2 leading-relaxed mt-1 font-normal hidden sm:block">
-                          {p.description || 'Verified supermarket product available in-store.'}
+                          {p.description || 'Verified product available in-store.'}
                         </p>
                       </div>
 

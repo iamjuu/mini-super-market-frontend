@@ -65,7 +65,7 @@ export const NotFoundPage = ({ onNavigate, attemptedPath = '' }) => {
               Al Salhiya <span className="text-[#ff7824]">Center For Catering</span>
             </span>
             <span className="block text-xs font-semibold text-[#5e6b8c] tracking-wider uppercase">
-              الصالحية ماركت • Fresh Daily
+              مركز الصالحية للتموين • Fresh Daily
             </span>
           </div>
         </button>

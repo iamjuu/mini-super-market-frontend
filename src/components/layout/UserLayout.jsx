@@ -310,7 +310,7 @@ export const UserLayout = ({ currentRoute = 'home', onRouteChange, onRefresh, ch
                     </span>
                     <span className="hidden min-[380px]:inline text-xs sm:text-sm font-black text-[#ff7824] shrink-0">الصالحية</span>
                   </div>
-                  <span className="text-[9px] sm:text-[10px] text-amber-600 font-bold tracking-widest block uppercase truncate">SUPERMARKET CATALOG</span>
+                  <span className="text-[9px] sm:text-[10px] text-amber-600 font-bold tracking-widest block uppercase truncate">PRODUCT CATALOG</span>
                 </div>
               </div>
 

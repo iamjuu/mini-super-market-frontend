@@ -23,7 +23,7 @@ export const Footer = ({ onNavigate }) => {
   const brandLogo = appearance?.logoUrl || '/al-salhiya-logo.jpg';
   const brandTagline =
     appearance?.tagline ||
-    'Premium products manufactured for supermarket partners since 1991.';
+    'Premium products manufactured for retail partners since 1991.';
 
   const [categories, setCategories] = useState([]);
 

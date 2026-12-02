@@ -52,7 +52,7 @@ export const AdminShopsList = () => {
     openingTime: '08:00 AM',
     closingTime: '10:00 PM',
     phone: '+91 98000 12345',
-    category: 'Retail & Supermarket',
+    category: 'Retail',
   });
   const [createdShopResult, setCreatedShopResult] = useState(null);
   const [isSubmittingShop, setIsSubmittingShop] = useState(false);
@@ -181,7 +181,7 @@ export const AdminShopsList = () => {
       openingTime: '08:00 AM',
       closingTime: '10:00 PM',
       phone: '+91 98000 12345',
-      category: 'Retail & Supermarket',
+      category: 'Retail',
       address: {
         street: '',
         city: 'Bengaluru',
@@ -1038,7 +1038,7 @@ export const AdminShopsList = () => {
                 required
                 value={newShopForm.name}
                 onChange={(e) => setNewShopForm({ ...newShopForm, name: e.target.value })}
-                placeholder="e.g. Daily Fresh Supermarket"
+                placeholder="e.g. Daily Fresh Store"
                 className="w-full px-3.5 py-2.5 rounded-2xl bg-[#f0f2fb] border border-slate-200 text-xs text-[#181829] focus:outline-none focus:border-[#6339f4]"
               />
             </div>
